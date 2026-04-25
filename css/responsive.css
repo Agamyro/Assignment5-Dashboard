@@ -1,0 +1,585 @@
+/* ================= MENU TOGGLE (Mobile Hamburger) ================= */
+.header__menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #E6E7EB;
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    background-color: #fbf9fa;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.header__menu-toggle:hover {
+    background-color: #F3F4F6;
+}
+
+.header__menu-toggle i {
+    font-size: 16px;
+    color: #364152;
+}
+
+
+/* ================================================================
+   max-width: 1280px — Compact Desktop
+================================================================ */
+@media (max-width: 1280px) {
+
+    .sidebar {
+        width: 220px;
+        padding: 20px 18px;
+    }
+
+    main {
+        margin-right: 220px;
+        padding: 24px;
+    }
+
+    .summary__card h3 {
+        font-size: 28px;
+    }
+
+    .summary__card {
+        padding: 22px;
+    }
+}
+
+
+/* ================================================================
+   max-width: 1024px — Icon-Only Sidebar
+================================================================ */
+@media (max-width: 1024px) {
+
+    /* Sidebar collapses to icon strip */
+    .sidebar {
+        width: 72px;
+        padding: 20px 10px;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Logo: show only the icon square, hide the text */
+    .sidebar__logo {
+        justify-content: center;
+        gap: 0;
+    }
+
+    .sidebar__logo-text {
+        display: none;
+    }
+
+    .sidebar__logo-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    /* Nav: center each item, hide link text */
+    .sidebar__nav {
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .sidebar__nav-list li {
+        justify-content: center;
+        padding: 12px 8px;
+        border-radius: 12px;
+        position: relative;
+    }
+
+    .sidebar__nav-list li a {
+        display: none;
+    }
+
+    .sidebar__nav-list li i {
+        font-size: 18px;
+    }
+
+    /* Tooltip: show page name on hover */
+    .sidebar__nav-list li::after {
+        content: attr(data-title);
+        position: absolute;
+        right: calc(100% + 10px);
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: #1e293b;
+        color: #fff;
+        font-size: 12px;
+        white-space: nowrap;
+        padding: 5px 10px;
+        border-radius: 8px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 1000;
+    }
+
+    .sidebar__nav-list li:hover::after {
+        opacity: 1;
+    }
+
+    /* Quick Actions: show only icons, hide labels and heading */
+    .sidebar__quick-actions {
+        width: 100%;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .sidebar__quick-actions h3 {
+        display: none;
+    }
+
+    .sidebar__action-btn {
+        justify-content: center;
+        padding: 8px;
+        width: 100%;
+    }
+
+    .sidebar__action-label {
+        display: none;
+    }
+
+    .sidebar__action-btn:hover {
+        transform: none;
+    }
+
+    /* Main shifts to match narrow sidebar */
+    main {
+        margin-right: 72px;
+        padding: 20px;
+    }
+
+    /* Summary Cards */
+    .summary__card h3 {
+        font-size: 22px;
+    }
+
+    .summary__card {
+        padding: 18px;
+    }
+
+    /* Dashboard Widgets: 2-column */
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "notifications  income"
+            "transactions   transactions"
+            "bills          account"
+            "budget         payment";
+        gap: 12px;
+    }
+
+    /* Transactions spans full width */
+    .transactions {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    /* Reset multi-row spans */
+    .budget { grid-row: auto; }
+    .payment { grid-row: auto; }
+
+    /* Transactions table: allow horizontal scroll */
+    .transactions__body {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .transactions__body table {
+        min-width: 560px;
+    }
+
+    /* Bills */
+    .bills__total h3 {
+        font-size: 24px;
+    }
+
+    /* Budget */
+    .budget__summary-total p:last-of-type {
+        font-size: 20px;
+    }
+
+    .budget__categories {
+        gap: 18px;
+    }
+
+    /* Chart */
+    .income-chart__body {
+        height: 185px;
+    }
+}
+
+
+/* ================================================================
+   max-width: 768px — Mobile (hidden sidebar, hamburger)
+================================================================ */
+@media (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Sidebar: off-canvas drawer */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: -280px;
+        width: 260px;
+        height: 100vh;
+        z-index: 999;
+        padding: 20px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* Restore full sidebar content when open */
+    body.sidebar-open .sidebar {
+        right: 0;
+    }
+
+    .sidebar__logo {
+        justify-content: flex-start;
+        gap: 15px;
+    }
+
+    .sidebar__logo-text {
+        display: flex;
+    }
+
+    .sidebar__logo-text h1 {
+        font-size: 30px;
+    }
+
+    .sidebar__logo-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .sidebar__nav-list li {
+        justify-content: flex-start;
+        padding: 12px 16px;
+    }
+
+    .sidebar__nav-list li a {
+        display: block;
+    }
+
+    .sidebar__nav-list li i {
+        font-size: 16px;
+    }
+
+    /* Remove icon-only tooltips */
+    .sidebar__nav-list li::after {
+        display: none;
+    }
+
+    .sidebar__quick-actions {
+        align-items: flex-start;
+    }
+
+    .sidebar__quick-actions h3 {
+        display: block;
+    }
+
+    .sidebar__action-btn {
+        justify-content: flex-start;
+        padding: 0.75rem;
+        width: auto;
+    }
+
+    .sidebar__action-label {
+        display: block;
+    }
+
+    /* Dim overlay behind open sidebar */
+    body.sidebar-open::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 998;
+    }
+
+    /* Show hamburger button */
+    .header__menu-toggle {
+        display: flex;
+    }
+
+    /* Main: no sidebar offset */
+    main {
+        margin-right: 0 !important;
+        padding: 14px;
+    }
+
+    /* Sticky Header */
+    .header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        padding: 14px 16px;
+        border-radius: 12px;
+        gap: 10px;
+    }
+
+    /* Compact logo in header */
+    .header__logo-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+    }
+
+    .header__logo-text h1 {
+        font-size: 24px;
+    }
+
+    .header__logo-text p {
+        font-size: 11px;
+    }
+
+    /* Hide online status badge */
+    .header__status {
+        display: none;
+    }
+
+    /* Compact profile */
+    .header__profile {
+        gap: 8px;
+    }
+
+    .header__profile-icons {
+        gap: 8px;
+    }
+
+    .header__profile-icon--search,
+    .header__profile-icon--bell {
+        padding: 7px 10px;
+        border-radius: 10px;
+    }
+
+    /* Hide profile name text, keep avatar */
+    .header__profile-user-info {
+        display: none;
+    }
+
+    .header__profile-user {
+        padding: 6px;
+        border-radius: 12px;
+        gap: 0;
+        box-shadow: none;
+    }
+
+    /* Summary Cards: single column */
+    .summary__cards {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding-top: 16px;
+    }
+
+    .summary__card {
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .summary__card p {
+        width: 100%;
+        order: -1;
+    }
+
+    .summary__card h3 {
+        font-size: 26px;
+    }
+
+    /* Dashboard Widgets: single column */
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "notifications"
+            "transactions"
+            "bills"
+            "budget"
+            "income"
+            "account"
+            "payment";
+        gap: 10px;
+        padding-top: 14px;
+    }
+
+    .activity,
+    .transactions,
+    .bills,
+    .budget,
+    .income-chart,
+    .payment,
+    .accounts {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    /* Transactions Table */
+    .transactions__body table {
+        min-width: 500px;
+    }
+
+    .transactions__body table tbody td {
+        padding-block: 14px;
+        padding-inline: 8px;
+    }
+
+    /* Bills */
+    .bills__total h3 {
+        font-size: 22px;
+    }
+
+    .bills__grid {
+        gap: 8px;
+    }
+
+    .bills__item {
+        padding: 12px;
+    }
+
+    /* Budget */
+    .budget__summary {
+        margin-top: 14px;
+    }
+
+    .budget__summary-total p:last-of-type {
+        font-size: 18px;
+    }
+
+    .budget__categories {
+        gap: 12px;
+        margin-top: 14px;
+    }
+
+    /* Chart */
+    .income-chart__body {
+        height: 160px;
+    }
+
+    /* Account */
+    .accounts__item {
+        padding: 12px;
+    }
+}
+
+
+/* ================================================================
+   max-width: 480px — Small Mobile
+================================================================ */
+@media (max-width: 480px) {
+
+    main {
+        padding: 10px;
+    }
+
+    /* Header even tighter */
+    .header {
+        padding: 10px 12px;
+        border-radius: 10px;
+    }
+
+    .header__logo-text h1 {
+        font-size: 20px;
+    }
+
+    .header__logo-text p {
+        display: none;
+    }
+
+    /* Search icon hidden to save space */
+    .header__profile-icon--search {
+        display: none;
+    }
+
+    /* Summary cards */
+    .summary__cards {
+        gap: 8px;
+        padding-top: 12px;
+    }
+
+    .summary__card {
+        padding: 14px 16px;
+    }
+
+    .summary__card h3 {
+        font-size: 22px;
+    }
+
+    /* Widgets */
+    .dashboard {
+        gap: 8px;
+        padding-top: 10px;
+    }
+
+    .activity,
+    .transactions,
+    .bills,
+    .budget,
+    .income-chart,
+    .payment,
+    .accounts {
+        padding: 14px;
+    }
+
+    /* Bills grid */
+    .bills__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .bills__item {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    /* Table text size */
+    .transactions__body table thead tr th,
+    .transactions__body table td {
+        font-size: 12px;
+    }
+
+    /* Budget */
+    .budget__summary-total p:last-of-type {
+        font-size: 16px;
+    }
+
+    .budget__summary-remaining p:last-of-type {
+        font-size: 15px;
+    }
+
+    /* Chart */
+    .income-chart__body {
+        height: 140px;
+    }
+
+    .income-chart__bar-pair {
+        height: 120px;
+    }
+
+    /* Account */
+    .accounts__item {
+        padding: 10px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .accounts__item-left {
+        gap: 8px;
+    }
+
+    .accounts__item-icon {
+        width: 34px;
+        height: 34px;
+    }
+}
